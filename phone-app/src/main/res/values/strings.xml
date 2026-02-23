@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TV Video Cast</string>
+    <string name="discover_tv">Discover TVs</string>
+    <string name="no_tv_found">No TVs found</string>
+    <string name="select_video">Select Video</string>
+    <string name="cast_video">Cast Video</string>
+    <string name="stop_casting">Stop Casting</string>
+</resources>

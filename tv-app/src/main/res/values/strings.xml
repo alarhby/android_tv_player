@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TV Video Player</string>
+    <string name="ready_to_cast">Ready to receive videos</string>
+    <string name="playing">Playing</string>
+    <string name="buffering">Buffering...</string>
+</resources>

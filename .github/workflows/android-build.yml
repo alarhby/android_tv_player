@@ -1,0 +1,56 @@
+name: Android CI - Build APKs
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+  workflow_dispatch:  # Allows manual trigger from GitHub UI
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: gradle
+        
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
+      
+    - name: Build Phone App Debug APK
+      run: ./gradlew :phone-app:assembleDebug
+      
+    - name: Build TV App Debug APK
+      run: ./gradlew :tv-app:assembleDebug
+      
+    - name: Upload Phone App APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: phone-app-debug
+        path: phone-app/build/outputs/apk/debug/phone-app-debug.apk
+        retention-days: 30
+        
+    - name: Upload TV App APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: tv-app-debug
+        path: tv-app/build/outputs/apk/debug/tv-app-debug.apk
+        retention-days: 30
+        
+    - name: Build summary
+      run: |
+        echo "### Build Successful! :rocket:" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "**APKs built:**" >> $GITHUB_STEP_SUMMARY
+        echo "- Phone App: \`phone-app-debug.apk\`" >> $GITHUB_STEP_SUMMARY
+        echo "- TV App: \`tv-app-debug.apk\`" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "Download the artifacts from the Actions tab." >> $GITHUB_STEP_SUMMARY
